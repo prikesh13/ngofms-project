@@ -1,38 +1,906 @@
-.App {
+/* 🌍 General Styles */
+body {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background-color: #f4f7fa;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* ===== Navbar ===== */
+/* 🌿 Global Navbar Styles */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #0a9396, #005f73);
+  padding: 12px 6%;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  font-family: "Poppins", sans-serif;
+}
+
+/* 🌿 Logo Section */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.logo-text {
+  color: white;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+/* 📄 Nav Links */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+/* 🌈 Hover + Active Effects */
+.nav-links li a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.nav-links li a.active {
+  background-color: #94d2bd;
+  color: #023047;
+  font-weight: 600;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 5%;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    margin-top: 10px;
+    gap: 12px;
+  }
+
+  .nav-links li a {
+    display: block;
+    width: 100%;
+    padding: 10px 15px;
+    text-align: left;
+  }
+}
+
+/* ===== Login Form ===== */
+.login-container {
+  max-width: 400px;
+  background: #ffffff;
+  margin: 100px auto;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+.login-container h2 {
+  color: #005f73;
+  margin-bottom: 25px;
+}
+
+.login-container input {
+  padding: 6px 10px; /* reduced vertical padding */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.login-container input:focus {
+  border-color: #0a9396;
+  box-shadow: 0 0 5px #0a9396;
+}
+
+.login-container button {
+  background-color: #0a9396;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  margin-top: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-container button:hover {
+  background-color: #007f8a;
+  transform: scale(1.05);
+}
+
+/* ===== Dashboard ===== */
+/* 🌟 Dashboard Container */
+.dashboard {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 40px;
+  background: linear-gradient(180deg, #f8fffe 0%, #e6f8f6 100%);
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.8s ease-in-out;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 🏷️ Header */
+.dashboard h2 {
+  text-align: center;
+  color: #005f73;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* 📊 Dashboard Card Layout */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+/* 💳 Individual Cards */
+.card {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 6px 15px rgba(0, 95, 115, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(8px);
+  border-left: 6px solid transparent;
+}
+
+/* 🌈 Card Hover Effect */
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 95, 115, 0.2);
+}
+
+/* 💰 Total Donations */
+.total-donations {
+  border-left-color: #0a9396;
+  background: linear-gradient(180deg, #e0f7f5 0%, #ccfbf1 100%);
+}
+
+/* 🌍 Total Impact */
+.total-impacts {
+  border-left-color: #ee9b00;
+  background: linear-gradient(180deg, #fff8e1 0%, #fff1cc 100%);
+}
+
+/* 💖 Latest Donation */
+.latest-donation {
+  border-left-color: #ca6702;
+  background: linear-gradient(180deg, #ffe8cc 0%, #ffdcb2 100%);
+}
+
+/* 🧾 Text Styling */
+.card h3 {
+  color: #023047;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #333;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 5px 0;
+}
+
+/* 💬 Highlight Important Numbers */
+.total-donations p,
+.total-impacts p {
+  color: #023047;
+  font-weight: 700;
+  font-size: 26px;
+}
+
+/* ✨ Subtle Entry Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 25px;
+  }
+
+  .card h3 {
+    font-size: 18px;
+  }
+
+  .card p {
+    font-size: 15px;
+  }
+}
+
+
+/* ===== Donation Form ===== */
+.donation-form {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.donation-form h2 {
+  text-align: center;
+  color: #005f73;
+  margin-bottom: 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+button {
+  background-color: #0a9396;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #007f7f;
+}
+
+.donation-summary {
+  background: #e6fff4;
+  border-left: 5px solid #0a9396;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ===== Impact Report ===== */
+.impact-container {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 30px;
+  background: #f8fffe;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 95, 115, 0.1);
+  font-family: "Poppins", sans-serif;
+  animation: fadeIn 0.6s ease-in-out;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.impact-container h2 {
+  text-align: center;
+  color: #005f73;
+  margin-bottom: 15px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.impact-container p {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 1.05rem;
+}
+
+/* 🧾 Table Styling */
+.impact-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.impact-table th,
+.impact-table td {
+  border: 1px solid #ddd;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.impact-table th {
+  background: #e0f7f5;
+  color: #023047;
+  font-weight: 600;
+}
+
+.impact-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* 🎨 Status Badges */
+.status {
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status.completed {
+  background-color: #0a9396;
+}
+
+.status.ongoing {
+  background-color: #ee9b00;
+}
+
+.status.planned {
+  background-color: #ca6702;
+}
+
+/* ✨ Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
+.status.ongoing {
+  background-color: #ee9b00;
+  animation: pulse 1s infinite;
+}
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* ===== Footer ===== */
+footer {
+  background-color: #005f73;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 60px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Buttons and Links ===== */
+button, a {
+  transition: all 0.3s ease-in-out;
+}
+
+button:active, a:active {
+  transform: scale(0.98);
+}
+/* ===== Contact Form ===== */
+.contact-form {
+  max-width: 600px;
+  background: #ffffff;
+  margin: 70px auto;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 1s ease;
+}
+
+.contact-form h2 {
+  color: #005f73;
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 26px;
+}
+
+.contact-form form {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 90%;
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #0a9396;
+  box-shadow: 0 0 6px #0a9396;
+}
+
+.contact-form textarea {
+  height: 120px;
+  resize: none;
+}
+
+.contact-form button {
+  width: 50%;
+  background-color: #0a9396;
+  color: white;
+  border: none;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #007f8a;
+  transform: scale(1.05);
+}
+
+/* Success Message Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .contact-form {
+    width: 90%;
+    padding: 30px;
+  }
+
+  .contact-form button {
+    width: 80%;
+  }
+}
+
+logo-img {
+  width: 5px;
+  height: 5px;
+  border-radius: 10px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* 🎞️ Carousel Styling */
+.carousel-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 30px auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.carousel-container img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* 🏆 Results Section */
+.results {
+  margin: 50px auto;
+  max-width: 1000px;
+  padding: 20px;
+}
+
+.results h2 {
+  color: #005f73;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+.cards {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  background: #ffffff;
+  padding: 20px;
+  width: 300px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card h3 {
+  color: #0a9396;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #444;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+  .carousel-container img {
+    height: 300px;
+  }
+}
+.carousel-container img {
+  filter: brightness(85%);
+}
+
+.carousel-container::after {
+  content: "Empowering NGOs. Inspiring Change.";
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 24px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+.thankyou-box {
+  background: #e6fff4;
+  border-left: 6px solid #0a9396;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 30px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.thankyou-box h3 {
+  color: #0a9396;
+  margin-bottom: 10px;
+}
+
+.thankyou-box p {
+  color: #333;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.expense-tracker {
+  max-width: 900px;
+  margin: 50px auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.expense-tracker h2 {
+  text-align: center;
+  color: #005f73;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+form input {
+  flex: 1 1 250px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+form button {
+  background: #0a9396;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: #007f7f;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background-color: #e0f7f5;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.charts-container {
+  margin-top: 40px;
+  background: #f9fffc;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.chart-box {
+  margin: 30px 0;
+  text-align: center;
+}
+
+.chart-box h4 {
+  color: #005f73;
+  margin-bottom: 10px;
+}
+.report-btn {
+  background-color: #005f73;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 15px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.report-btn:hover {
+  background-color: #0a9396;
+}
+/*Home.js*/
+/* 🌟 Global Home Styles */
+.home {
+  font-family: "Poppins", sans-serif;
+  color: #023047;
+  overflow-x: hidden;
+}
+
+/* 🎞️ Hero Section */
+.hero-section {
+  position: relative;
+}
+
+.hero-image {
+  width: 100%;
+  height: 90vh;
+  object-fit: cover;
+  filter: brightness(70%);
+}
+
+/* 🧭 Overlay Text on Hero Images */
+.overlay {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -35%);
+  text-align: center;
+  color: white;
+  width: 90%;
+}
+
+.overlay h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.overlay p {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 🌈 CTA Button */
+.cta-btn {
+  background-color: #0a9396;
+  padding: 12px 25px;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #007f7f;
+  transform: translateY(-3px);
+}
+
+.cta-btn.large {
+  padding: 15px 35px;
+  font-size: 1.1rem;
+}
+
+/* 💖 About Section */
+.about {
+  padding: 60px 15%;
+  text-align: center;
+  background-color: #e8fdfb;
+}
+
+.about h2 {
+  color: #005f73;
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.about p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* ⚙️ Features Section */
+.features {
+  padding: 60px 10%;
+  text-align: center;
+  background: white;
+}
+
+.features h2 {
+  color: #005f73;
+  margin-bottom: 35px;
+  font-size: 2rem;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+}
+
+.feature {
+  background: #f0fdfa;
+  border-radius: 15px;
+  padding: 25px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 95, 115, 0.1);
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 95, 115, 0.2);
+}
+
+.feature i {
+  font-size: 2.5rem;
+  color: #0a9396;
+  margin-bottom: 10px;
+}
+
+/* 🌍 Call to Action */
+.call-to-action {
+  text-align: center;
+  padding: 80px 10%;
+  background: linear-gradient(135deg, #0a9396, #005f73);
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.call-to-action h2 {
+  font-size: 2.4rem;
+  margin-bottom: 15px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.call-to-action p {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 🪄 Responsive */
+@media (max-width: 768px) {
+  .overlay h1 {
+    font-size: 1.8rem;
   }
-  to {
-    transform: rotate(360deg);
+
+  .overlay p {
+    font-size: 1rem;
   }
+
+  .about, .features, .call-to-action {
+    padding: 40px 5%;
+  }
+}
+.report-btn-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.report-btn {
+  background-color: #0a9396;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.report-btn:hover {
+  background-color: #007f7f;
+  transform: translateY(-2px);
 }
